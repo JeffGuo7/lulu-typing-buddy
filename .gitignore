@@ -4,8 +4,18 @@ __pycache__/
 venv/
 build/
 dist/
-*.spec.bak
 config/
 !config/.gitkeep
 .DS_Store
 Thumbs.db
+
+# 生图中间产物（大图、日志、拼贴），只保留重建图集要用的母版
+assets/gen/ref/capy_002.png
+assets/gen/ref/capy_003.png
+assets/gen/ref/capy_004.png
+assets/gen/expr/*_02.png
+assets/gen/expr2/*_02.png
+assets/gen/*.png
+assets/gen/*.log
+assets/contact_sheet.png
+assets/pose_sheet.png

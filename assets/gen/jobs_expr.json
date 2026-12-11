@@ -1,0 +1,58 @@
+[
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only adjust the face to a calm, content, slightly sleepy-eyed neutral look with normal small eyes.",
+  "out": "assets/gen/expr/idle.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: eyes looking down slightly at a keyboard, mouth in a small focused line, tongue just barely visible, both front paws raised a little as if tapping.",
+  "out": "assets/gen/expr/type.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face and paws: eyes wide and panicked, brow furrowed, mouth open in a startled small O, blushing cheeks, front paws thrown up in shock, body leaning back a little.",
+  "out": "assets/gen/expr/keymash.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: head turned to look up and to the side, curious raised eyebrows, eyes opened wide toward the viewer, small ears perked up.",
+  "out": "assets/gen/expr/look.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: eyes closed in happy curved arcs, small gentle smile, head tilted down slightly as if nodding, soft pink blush.",
+  "out": "assets/gen/expr/nod.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, art style, line weight, framing and plain white background. Only change: the capybara is lying down asleep on its belly, eyes closed as calm curved lines, mouth slightly open, head resting forward, body relaxed and flatter on the ground, a soft small bubble of breath from the nose.",
+  "out": "assets/gen/expr/sleep.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change: both eyes are closed in simple thin curved lines, mouth in the same neutral small shape, everything else identical.",
+  "out": "assets/gen/expr/blink.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change: both eyes closed in simple thin curved lines, eyebrows slightly relaxed, everything else identical.",
+  "out": "assets/gen/expr/blink2.png",
+  "n": 2
+ }
+]

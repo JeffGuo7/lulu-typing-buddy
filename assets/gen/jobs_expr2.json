@@ -1,0 +1,44 @@
+[
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: eyes focused looking slightly down, mouth in a small determined line, tongue just barely peeking out, both front paws raised close to the chest as if tapping on a keyboard. Keep the exact same standing pose.",
+  "out": "assets/gen/expr2/type_a.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: eyes focused looking slightly down, mouth in a small determined line, one front paw raised a bit higher than the other as if tapping on a keyboard. Keep the exact same standing pose.",
+  "out": "assets/gen/expr2/type_b.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: mouth open as if talking, eyes warm and gentle, head tilted slightly toward the viewer, soft pink blush on the cheeks.",
+  "out": "assets/gen/expr2/rest_talk.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, art style, line weight, framing and plain white background. Only change the pose: standing upright, both front paws raised in a small wave toward the viewer, mouth open as if talking, head tilted slightly, warm gentle eyes.",
+  "out": "assets/gen/expr2/rest_alt.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, pose, art style, line weight, framing and plain white background. Only change the face: head turned and tilted to look up toward the right side, curious bright eyes, small ears perked, mouth slightly open.",
+  "out": "assets/gen/expr2/look_right.png",
+  "n": 2
+ },
+ {
+  "kind": "edit",
+  "ref": "assets/gen/ref/capy_001.png",
+  "prompt": "Keep everything exactly the same: body, fur colors, orange on head, art style, line weight, framing and plain white background. Only change: the capybara is lying down asleep on its belly with the head resting low on its front paws, eyes closed in soft curves, mouth slightly open, body flatter and relaxed, no bubble.",
+  "out": "assets/gen/expr2/sleep_alt.png",
+  "n": 2
+ }
+]

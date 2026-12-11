@@ -19,6 +19,7 @@ class Animator(QObject):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         self.cell_w, self.cell_h = meta["cell"]
         self.frames: dict[str, dict] = meta["frames"]
+        self.bubble_top = int(meta.get("bubble_top", 64))
 
         self._current: Optional[str] = None
         self._index = 0

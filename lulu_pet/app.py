@@ -6,7 +6,7 @@ import random
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QTimer
+from PySide6.QtCore import QObject, QPoint, QTimer
 from PySide6.QtGui import QAction, QActionGroup, QIcon, QPixmap
 from PySide6.QtWidgets import QApplication, QInputDialog
 
@@ -15,6 +15,8 @@ from .config import Settings
 from .listener import InputListener
 from .mood import ANIM, Mood, MoodEngine, pick_line
 from .paths import assets_dir
+from .bubble import SpeechBubble
+from .mood import pick_line
 from .window import PetWindow, Tray
 
 TICK_MS = 200
@@ -52,6 +54,9 @@ class LuluApp(QObject):
 
         self.engine.user_name = settings.name
         self.window.set_click_through(settings.click_through)
+
+        self._bubble: SpeechBubble | None = None
+        self._bubble_until = 0.0
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._tick)
@@ -122,6 +127,8 @@ class LuluApp(QObject):
             self.settings.save()
             self.engine.user_name = self.settings.name
             self.animator.play("nod", 10, once=True)
+            if self.settings.name:
+                self.say(f"记住啦，{self.settings.name}")
 
     def _set_scale(self, val: float) -> None:
         self.settings.scale = val
@@ -163,8 +170,24 @@ class LuluApp(QObject):
         for action in self.engine.take_pending():
             if action == "rest":
                 self.animator.play("rest", 12, once=True)
+                self.say(pick_line(self.settings.name, self.rng))
             elif action in ANIM:
                 self.animator.play(action, 10, once=True)
+
+    # ---------------- 气泡
+    def say(self, text: str, hold_ms: int = 2800) -> None:
+        if not text:
+            return
+        if self._bubble is not None:
+            self._bubble.close()
+            self._bubble = None
+        bubble = SpeechBubble(text)
+        top = self.window.pos() + QPoint(
+            int((self.window.width() - bubble.width()) / 2),
+            -bubble.height() + int(self.window.height() * 0.30),
+        )
+        bubble.show_at(top, hold_ms)
+        self._bubble = bubble
 
     # ---------------- 收尾
     def quit(self) -> None:
