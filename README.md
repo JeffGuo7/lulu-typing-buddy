@@ -103,54 +103,29 @@ pyinstaller lulu-pet.spec
 | `always_on_top` | `true` | 置顶 |
 | `autostart` | `false` | 开机自启（Windows，写 HKCU Run） |
 
-## 美术是怎么来的：一套路径，画出一整只角色
+## 美术：目前是临时借用的
 
-先说结论：**噜噜不是画出来的，是「描述」出来的。**
+先说实话：**当前这版美术不是我们自己的。**
 
-`scripts/design.py` 里只定义一次噜噜长什么样：
+`assets/skin/spritesheet.webp` 来自 [czy666chen/lulu](https://github.com/czy666chen/lulu)（MIT），
+是一套现成的 8×11 Codex 桌宠图集。借它的原因很实际：功能开发阶段需要一套动画完整的水豚，
+好让状态机、提醒节奏、气泡系统能被真正跑起来验证。
 
-- 头是一条水豚方脸的贝塞尔闭合路径
-- 身体、后腿、爪子、橘子、叶子，各是一条路径
-- 眼睛、嘴、眉毛、腮红是几个带参数的形状
+动作映射：
 
-然后所有帧都是 `draw(调色板, 姿势参数)` 算出来的。姿势只有这些旋钮：
-
-```python
-Pose(breath=…, bob=…, head_turn=…, head_tilt=…, eye_open=…,
-     eye_look=…, mouth="soft"|"open"|"smile", brow=…, paw_l=…, paw_r=…)
-```
-
-于是：
-
-| 想要的 | 怎么做 |
-|---|---|
-| 眨眼 | `eye_open : 1.0 → 0.0` 两帧插值 |
-| 转头看你 | `head_turn` 和 `eye_look` 沿正弦走 |
-| 用手指敲键盘 | `paw_l / paw_r` 交替 |
-| 睡着 | `head_tilt=-14, eye_open=0, breath=-0.7` |
-| 换个毛色 | **换一个 12 个值的 `PALETTE` dict** |
-
-5 套皮肤 × 7 个动作 = 35 套动画，全部来自同一段代码，不存在「画 35 张图」这回事。
-
-### 为什么这条路对
-
-| 做法 | 一致性问题 | 改起来 |
+| 本项目 | 用上游的 | 为什么 |
 |---|---|---|
-| AI 每张单独生图 | 每张都是一只新的水豚，脸会飘 | 每次改都要重出全部图 |
-| 逐帧拷贝变形 | 动久了糊，边缘会断 | 改个颜色要重做整条动画 |
-| **一套路径 + 参数** | 物理上不可能不一致——它就是同一段代码 | **改一个数字，全部重算** |
+| `idle` | 待机 | 呼吸眨眼 |
+| `type` | 执行任务 | 双手在胸前，最接近打字 |
+| `keymash` | 跳跃 | 慌乱感 |
+| `look` | 挥手 | 招呼你的注意 |
+| `nod` | 等待 | 点头 |
+| `sleep` | 失败行里的闭眼姿态 | 垂头打瞌睡 |
 
-这也正是 KuroCat 那只猫的做法：它的 `catart.py` 里没有一张图片，
-五套皮肤的差异就是几个颜色常量。
+**替换方案已经写好了**：动作名（idle / type / keymash / look / nod / sleep / rest）是运行时对外的接口，
+换美术只需要换图集和 `atlas.json`，**状态机和窗口代码一行都不用改**。
 
-### 渲染
-
-```bash
-python scripts/build_art_svg.py          # 默认拿铁色
-LULU_SKIN=mint python scripts/build_art_svg.py   # 换皮肤
-```
-
-会输出每帧 PNG + WebP 精灵图集。程序里右键「换皮肤」就是重跑这一步再重新加载图集。
+详见 [NOTICE.md](NOTICE.md)。
 
 ## 项目结构
 

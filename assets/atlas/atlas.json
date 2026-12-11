@@ -1,40 +1,40 @@
 {
   "cell": [
-    320,
-    288
+    192,
+    208
   ],
-  "cols": 40,
+  "cols": 8,
   "rows": 7,
-  "skin": "latte",
-  "bubble_top": 96,
+  "bubble_top": 40,
   "frames": {
     "idle": {
       "row": 0,
-      "count": 40
+      "count": 8
     },
     "type": {
       "row": 1,
-      "count": 8
+      "count": 6
     },
     "keymash": {
       "row": 2,
-      "count": 6
+      "count": 5
     },
     "look": {
       "row": 3,
-      "count": 20
+      "count": 4
     },
     "nod": {
       "row": 4,
-      "count": 14
+      "count": 6
     },
     "sleep": {
       "row": 5,
-      "count": 32
+      "count": 8
     },
     "rest": {
       "row": 6,
-      "count": 32
+      "count": 4
     }
-  }
+  },
+  "source": "czy666chen/lulu (MIT)"
 }

@@ -113,17 +113,6 @@ class LuluApp(QObject):
         m.addAction(act_rest)
 
         m.addSeparator()
-        skin_menu = m.addMenu("换皮肤")
-        self._skin_group = QActionGroup(skin_menu)
-        self._skin_group.setExclusive(True)
-        for key, label in [("latte", "拿铁"), ("mocha", "摩卡"), ("cream", "奶油"),
-                           ("night", "夜色"), ("mint", "薄荷")]:
-            a = QAction(label, skin_menu, checkable=True)
-            a.setChecked(self.settings.skin == key)
-            a.triggered.connect(lambda _=False, k=key: self._set_skin(k))
-            self._skin_group.addAction(a)
-            skin_menu.addAction(a)
-
         act_hide = QAction("退出", m)
         act_hide.triggered.connect(self.quit)
         m.addAction(act_hide)
@@ -149,24 +138,6 @@ class LuluApp(QObject):
         self.settings.save()
         self.window.set_scale(val)
         self.window.clamp_on_screen()
-
-    def _set_skin(self, key: str) -> None:
-        """换皮肤：重新构建图集（不同配色的同一套路径），再重新加载。"""
-        if key == self.settings.skin:
-            return
-        import subprocess
-        self.settings.skin = key
-        self.settings.save()
-        script = Path(__file__).resolve().parent.parent / "scripts" / "build_art_svg.py"
-        if script.exists():
-            env = dict(os.environ, LULU_SKIN=key, QT_QPA_PLATFORM="offscreen")
-            subprocess.run([sys.executable, str(script)], env=env,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        art = assets_dir() / "atlas"
-        self.animator = Animator(art / "lulu_atlas.webp", art / "atlas.json", self)
-        self.animator.frameChanged.connect(self.window._on_frame)
-        self.window.animator = self.animator
-        self.animator.play("idle", 12)
 
     def _set_click_through(self, on: bool) -> None:
         self.settings.click_through = on

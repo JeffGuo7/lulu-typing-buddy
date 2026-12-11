@@ -22,7 +22,7 @@ from lulu_pet.animator import Animator  # noqa: E402
 from lulu_pet.paths import assets_dir  # noqa: E402
 
 ACTIONS = [("idle", 5, 12), ("type", 3, 10), ("keymash", 1, 14),
-           ("look", 8, 12), ("nod", 7, 10), ("sleep", 20, 8), ("rest", 10, 12)]
+           ("look", 1, 8), ("nod", 3, 10), ("sleep", 4, 8), ("rest", 2, 8)]
 
 
 def main():
@@ -53,7 +53,7 @@ def main():
 
     # 拼贴
     from PySide6.QtGui import QColor, QImage, QPainter
-    W, H = 320, 300
+    W, H = 192, 208
     cols = 4
     rows = (len(shots) + cols - 1) // cols
     sheet = QImage(W * cols, H * rows, QImage.Format.Format_ARGB32)
