@@ -49,16 +49,27 @@ class InputListener:
             return False
 
         self._running = True
+        import threading as _threading
         try:
             self._keyboard = keyboard.Listener(on_press=self._on_press)
             self._mouse = mouse.Listener(on_move=self._on_move)
+            # 监听器自己起线程，不要抢占调用线程（否则界面永远等不到事件）
             self._keyboard.start()
             self._mouse.start()
+            self._thread = _threading.Thread(target=self._joiner, daemon=True)
+            self._thread.start()
             self.available = True
             return True
         except Exception as exc:  # pragma: no cover
             self.error = f"监听启动失败: {exc}"
             return False
+
+    def _joiner(self) -> None:
+        """等监听线程自然结束；不调用 join()，避免阻塞 Qt 主线程。"""
+        while self._running:
+            if self._keyboard is not None and not self._keyboard.is_alive():
+                break
+            time.sleep(0.5)
 
     def stop(self) -> None:
         self._running = False
