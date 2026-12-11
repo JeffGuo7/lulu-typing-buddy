@@ -1,10 +1,11 @@
 {
   "cell": [
     320,
-    340
+    288
   ],
   "cols": 40,
   "rows": 7,
+  "skin": "latte",
   "bubble_top": 96,
   "frames": {
     "idle": {
@@ -21,7 +22,7 @@
     },
     "look": {
       "row": 3,
-      "count": 24
+      "count": 20
     },
     "nod": {
       "row": 4,
@@ -29,11 +30,11 @@
     },
     "sleep": {
       "row": 5,
-      "count": 36
+      "count": 32
     },
     "rest": {
       "row": 6,
-      "count": 36
+      "count": 32
     }
   }
 }

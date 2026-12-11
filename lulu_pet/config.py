@@ -16,7 +16,8 @@ class Settings:
     # 契约称呼：气泡台词里的 {you} 会被替换
     name: str = ""
     # 窗口
-    scale: float = 0.7
+    scale: float = 1.0
+    skin: str = "latte"
     always_on_top: bool = True
     click_through: bool = False
     position: list[int] = field(default_factory=lambda: [-1, -1])
