@@ -49,6 +49,7 @@ class LuluApp(QObject):
             self.window.move(settings.position[0], settings.position[1])
         else:
             self.window.move_to_bottom_right()
+        self.window.clamp_on_screen()
 
         self._build_tray()
 
@@ -134,6 +135,7 @@ class LuluApp(QObject):
         self.settings.scale = val
         self.settings.save()
         self.window.set_scale(val)
+        self.window.clamp_on_screen()
 
     def _set_click_through(self, on: bool) -> None:
         self.settings.click_through = on

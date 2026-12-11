@@ -22,9 +22,8 @@ GEN = os.path.join(ROOT, "assets", "gen")
 OUT_FRAMES = os.path.join(ROOT, "assets", "frames")
 OUT_ATLAS = os.path.join(ROOT, "assets", "atlas")
 
-FW, FH = 320, 320          # 输出格子
+FW, FH = 320, 340          # 输出格子
 BUBBLE_TOP = 96            # 气泡距角色顶部的高度（Qt 里用）
-SCALE = 0.42               # 生图 1024 → 角色实际高度
 
 
 def alpha_from_white(img, lo=226, hi=247):
@@ -150,7 +149,7 @@ def anim_idle(base):
         ph = 2 * math.pi * i / 40
         s = squash(base, 1.0 + 0.012 * math.sin(ph))
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, s, FW / 2, FH - 16 + 1.6 * math.sin(ph))
+        place(c, s, FW / 2, FH - 8 + 1.6 * math.sin(ph))
         frames.append(c)
     return frames
 
@@ -161,7 +160,7 @@ def anim_type(expr, n=8):
         ph = 2 * math.pi * i / n
         bob = abs(math.sin(ph)) * 3
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, expr, FW / 2, FH - 16 - bob)
+        place(c, expr, FW / 2, FH - 8 - bob)
         frames.append(c)
     return frames
 
@@ -172,7 +171,7 @@ def anim_keymash(expr, n=6):
         s = int(1 if i % 2 else -1)
         w = warp_head(expr, rot=s * 3.5, dx=s * 3)
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, w, FW / 2 + s * 2, FH - 16 - (2 if s > 0 else 0))
+        place(c, w, FW / 2 + s * 2, FH - 8 - (2 if s > 0 else 0))
         frames.append(c)
     return frames
 
@@ -183,7 +182,7 @@ def anim_look(expr, n=24):
         ph = 2 * math.pi * i / n
         dx = int(4 * math.sin(ph))
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, expr, FW / 2 + dx, FH - 16)
+        place(c, expr, FW / 2 + dx, FH - 8)
         frames.append(c)
     return frames
 
@@ -196,7 +195,7 @@ def anim_nod(expr, n=14):
         dy = int(6 * k)
         s = squash(expr, 1.0 - 0.03 * k)
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, s, FW / 2, FH - 16 - dy + int(6 * k))
+        place(c, s, FW / 2, FH - 8 - dy + int(6 * k))
         frames.append(c)
     return frames
 
@@ -207,7 +206,7 @@ def anim_sleep(expr, n=36):
         ph = i / n
         s = squash(expr, 1.0 + 0.015 * math.sin(ph * 2 * math.pi))
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, s, FW / 2, FH - 16)
+        place(c, s, FW / 2, FH - 8)
         draw_z(c, ph * 1.6 % 1.0)
         frames.append(c)
     return frames
@@ -221,7 +220,7 @@ def anim_rest(talk, alt, n=36):
         src = talk if int(t * 8) % 2 == 0 else alt
         s = squash(src, 1.0 + 0.010 * math.sin(t * 2 * math.pi))
         c = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
-        place(c, s, FW / 2, FH - 16 - 2 * max(0.0, math.sin(t * 2 * math.pi)))
+        place(c, s, FW / 2, FH - 8 - 2 * max(0.0, math.sin(t * 2 * math.pi)))
         frames.append(c)
     return frames
 
@@ -243,7 +242,7 @@ def main():
         p = os.path.join(GEN, rel)
         if not os.path.exists(p):
             raise SystemExit(f"缺少素材: {p}")
-        cut[k] = fit_to_canvas(load_cut(p), int(FH * 0.86))
+        cut[k] = fit_to_canvas(load_cut(p), int(FH * 0.88))
         print("  loaded", k, cut[k].size)
 
     os.makedirs(OUT_FRAMES, exist_ok=True)

@@ -56,7 +56,14 @@ class PetWindow(QWidget):
     def move_to_bottom_right(self) -> None:
         screen = QApplication.primaryScreen().availableGeometry()
         x = screen.right() - self.width() - 24
-        y = screen.bottom() - self.height() - 8
+        y = screen.bottom() - self.height() - 4
+        self.move(x, y)
+
+    def clamp_on_screen(self) -> None:
+        """保证整只噜噜都在可见区域内，不会被任务栏挡住半个身子。"""
+        screen = QApplication.primaryScreen().availableGeometry()
+        x = min(max(self.x(), screen.left()), screen.right() - self.width())
+        y = min(max(self.y(), screen.top()), screen.bottom() - self.height())
         self.move(x, y)
 
     # ---------------- 绘制

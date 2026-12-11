@@ -1,17 +1,17 @@
 {
   "idle": {
-    "cpu_pct_of_one_core": 0.1,
-    "rss_mb": 179.1,
-    "rss_avg_mb": 179.1,
+    "cpu_pct_of_one_core": 0.9,
+    "rss_mb": 171.4,
+    "rss_avg_mb": 171.3,
     "handles": 366,
     "threads": 17
   },
   "typing": {
-    "cpu_pct_of_one_core": 3.8,
-    "rss_mb": 182.1,
-    "rss_avg_mb": 180.6,
-    "handles": 394,
+    "cpu_pct_of_one_core": 4.4,
+    "rss_mb": 174.4,
+    "rss_avg_mb": 172.3,
+    "handles": 393,
     "threads": 17,
-    "keys_sent_per_sec": 19.0
+    "keys_sent_per_sec": 19.2
   }
 }
