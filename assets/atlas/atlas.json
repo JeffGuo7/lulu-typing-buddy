@@ -1,0 +1,38 @@
+{
+  "cell": [
+    320,
+    300
+  ],
+  "cols": 48,
+  "rows": 7,
+  "frames": {
+    "idle": {
+      "row": 0,
+      "count": 48
+    },
+    "type": {
+      "row": 1,
+      "count": 8
+    },
+    "keymash": {
+      "row": 2,
+      "count": 6
+    },
+    "sleep": {
+      "row": 3,
+      "count": 40
+    },
+    "rest": {
+      "row": 4,
+      "count": 36
+    },
+    "look": {
+      "row": 5,
+      "count": 24
+    },
+    "nod": {
+      "row": 6,
+      "count": 14
+    }
+  }
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lulu-typing-buddy"
+version = "0.1.0"
+description = "水豚噜噜 · 打字搭子：一只知道你忙不忙的桌面水豚"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "PySide6>=6.6",
+]
+
+[project.optional-dependencies]
+dev = ["pycairo>=1.26", "Pillow>=10"]
+
+[project.scripts]
+lulu = "lulu_pet.__main__:main"
+
+[tool.setuptools]
+packages = ["lulu_pet"]
